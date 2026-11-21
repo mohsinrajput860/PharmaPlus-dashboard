@@ -17,18 +17,31 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => {
     const t = localStorage.getItem('admin_token');
     if (t && jwtIsExpired(t)) {
-      // Clear stale token immediately on load — avoids flash of dashboard
       localStorage.removeItem('admin_token');
       localStorage.removeItem('admin_email');
       return null;
     }
     return t || null;
   });
-  const [email, setEmail]   = useState(() => localStorage.getItem('admin_email') || null);
+  const [email, setEmail]     = useState(() => localStorage.getItem('admin_email') || null);
   const [loading, setLoading] = useState(false);
-  const [error, setError]   = useState(null);
+  const [error, setError]     = useState(null);
 
   const isLoggedIn = !!token;
+
+  // Auto logout — check every minute if token has expired
+  useEffect(() => {
+    if (!token) return;
+    const interval = setInterval(() => {
+      if (jwtIsExpired(token)) {
+        localStorage.removeItem('admin_token');
+        localStorage.removeItem('admin_email');
+        setToken(null);
+        setEmail(null);
+      }
+    }, 60 * 1000); // har 60 second pe check
+    return () => clearInterval(interval);
+  }, [token]);
 
   async function login(emailVal, password) {
     setLoading(true);

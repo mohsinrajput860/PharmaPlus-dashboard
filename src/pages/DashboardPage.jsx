@@ -23,12 +23,14 @@ export default function DashboardPage() {
       const [sRes, tRes, eRes] = await Promise.all([
         statsApi.get(),
         trialRequestsApi.list('pending'),
-        machinesApi.list({ status: 'active', limit: 100 }),
+        // Directly fetch expiring soon machines from backend — no frontend filter needed
+        machinesApi.list({ status: 'active', expiring_soon: 1, limit: 5 }),
       ]);
       if (sRes.ok) setStats(sRes.data.stats);
       if (tRes.ok) setTrialReqs(tRes.data.requests || []);
       if (eRes.ok) {
         const now = Date.now();
+        // Backend limit se aane wali list — phir bhi client-side safety filter
         const soon = (eRes.data.machines || []).filter(m =>
           !m.is_permanent && m.license_expiry &&
           m.license_expiry > now &&
