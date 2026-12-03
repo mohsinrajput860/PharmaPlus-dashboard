@@ -67,7 +67,7 @@ function SourceBadge({ source }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700 border border-slate-600 text-slate-400 ml-1.5 flex-shrink-0">
+    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700 border border-slate-600 text-sub ml-1.5 flex-shrink-0">
       {source}
     </span>
   );
@@ -147,7 +147,7 @@ function LogEntry({ log }) {
         </button>
       )}
       {expanded && (
-        <p className="mt-1.5 text-slate-400 break-all bg-black/20 rounded px-2 py-1.5 leading-relaxed">
+        <p className="mt-1.5 text-sub break-all bg-black/20 rounded px-2 py-1.5 leading-relaxed">
           {log.detail}
         </p>
       )}
@@ -309,12 +309,12 @@ export default function MachineDetailPage() {
 
       {/* Back + Header */}
       <div className="flex items-start gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <button onClick={() => navigate('/machines')} className="p-2 rounded-lg border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors mt-0.5">
+        <button onClick={() => navigate('/machines')} className="p-2 rounded-lg border border-slate-700 text-sub hover:text-white hover:bg-slate-800 transition-colors mt-0.5">
           <ArrowLeft size={18} />
         </button>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-white break-all">{machine.shop_name}</h1>
+            <h1 className="text-2xl font-bold text-main break-all">{machine.shop_name}</h1>
             <div className="flex items-center gap-2 flex-shrink-0">
               <Badge status={machine.status} />
               {machine.is_permanent && (
@@ -330,7 +330,7 @@ export default function MachineDetailPage() {
         </div>
         <button
           onClick={load}
-          className="p-2 rounded-lg border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          className="p-2 rounded-lg border border-slate-700 text-sub hover:text-white hover:bg-slate-800 transition-colors"
           title="Refresh"
         >
           <RefreshCw size={16} />
@@ -343,7 +343,7 @@ export default function MachineDetailPage() {
 
           {/* ── License Control ─────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center gap-2">
+            <div className="px-5 py-4 border-b divider flex items-center gap-2">
               <CheckCircle2 size={16} className="text-brand-400" />
               <h2 className="text-sm font-semibold text-white">License Control</h2>
             </div>
@@ -362,7 +362,7 @@ export default function MachineDetailPage() {
                     {machine.status === 'revoked'  && 'License Revoked'}
                     {machine.status === 'inactive' && 'No Active License'}
                   </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-sub mt-0.5">
                     {machine.is_permanent ? 'Permanent — never expires' :
                      machine.license_expiry ? (
                        isExpired
@@ -380,7 +380,7 @@ export default function MachineDetailPage() {
 
               {/* Authorize */}
               <div>
-                <p className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">Grant / Extend License</p>
+                <p className="text-xs font-medium text-sub uppercase tracking-wider mb-3">Grant / Extend License</p>
                 <div className="flex flex-wrap gap-2 mb-3">
                   {DURATION_OPTIONS.map(opt => (
                     <button
@@ -399,7 +399,7 @@ export default function MachineDetailPage() {
                 <button
                   onClick={handleAuthorize}
                   disabled={authLoading}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-main text-sm font-medium rounded-lg transition-colors"
                 >
                   {authLoading ? (
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -424,7 +424,7 @@ export default function MachineDetailPage() {
                 </button>
                 <button
                   onClick={() => setModal({ open: true, type: 'delete' })}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-slate-400 hover:text-red-400 hover:border-red-500/30 text-xs sm:text-sm font-medium transition-colors sm:ml-auto"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-sub hover:text-red-400 hover:border-red-500/30 text-xs sm:text-sm font-medium transition-colors sm:ml-auto"
                 >
                   <Trash2 size={14} /> Delete Record
                 </button>
@@ -434,7 +434,7 @@ export default function MachineDetailPage() {
 
           {/* ── Feature Flags ────────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div className="px-5 py-4 border-b divider flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Activity size={16} className="text-brand-400" />
                 <h2 className="text-sm font-semibold text-white">Feature Flags</h2>
@@ -464,7 +464,7 @@ export default function MachineDetailPage() {
                     onChange={v => setFeatures(p => ({ ...p, [key]: v ? 1 : 0 }))}
                     label={
                       <span className="flex items-center gap-1.5">
-                        <Icon size={14} className="text-slate-400" />
+                        <Icon size={14} className="text-sub" />
                         {label}
                       </span>
                     }
@@ -479,7 +479,7 @@ export default function MachineDetailPage() {
               <button
                 onClick={saveFeatures}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-main text-sm font-medium rounded-lg transition-colors"
               >
                 {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={15} />}
                 Save Feature Flags
@@ -489,12 +489,12 @@ export default function MachineDetailPage() {
 
           {/* ── Activity Log ─────────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div className="px-5 py-4 border-b divider flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-brand-400" />
                 <h2 className="text-sm font-semibold text-white">Activity Log</h2>
                 {logs.length > 0 && (
-                  <span className="text-[10px] font-bold bg-slate-800 border border-slate-700 text-slate-400 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold bg-slate-800 border border-slate-700 text-sub px-1.5 py-0.5 rounded-full">
                     {logs.length}
                   </span>
                 )}
@@ -538,14 +538,14 @@ export default function MachineDetailPage() {
         <div className="space-y-5">
           {/* Machine Info */}
           <div className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div className="px-5 py-4 border-b divider flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Monitor size={16} className="text-brand-400" />
                 <h2 className="text-sm font-semibold text-white">Machine Info</h2>
               </div>
               <button
                 onClick={() => setEditMode(p => !p)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-sub hover:text-white hover:bg-slate-800 transition-colors"
               >
                 {editMode ? <X size={15} /> : <Edit3 size={15} />}
               </button>
@@ -566,7 +566,7 @@ export default function MachineDetailPage() {
                         <input
                           value={editInfo[key] || ''}
                           onChange={e => setEditInfo(p => ({ ...p, [key]: e.target.value }))}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 pl-7 pr-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50"
+                          className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 pl-7 pr-3 text-sm text-main placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50"
                         />
                       </div>
                     </div>
@@ -577,14 +577,14 @@ export default function MachineDetailPage() {
                       value={editInfo.notes || ''}
                       onChange={e => setEditInfo(p => ({ ...p, notes: e.target.value }))}
                       rows={3}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 resize-none"
+                      className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-3 text-sm text-main placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 resize-none"
                       placeholder="Internal notes..."
                     />
                   </div>
                   <button
                     onClick={saveInfo}
                     disabled={saving}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-2 bg-brand-600 hover:bg-brand-700 text-main text-sm font-medium rounded-lg transition-colors"
                   >
                     {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={14} />}
                     Save Info
@@ -616,7 +616,7 @@ export default function MachineDetailPage() {
 
           {/* Features Summary */}
           <div className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b border-slate-800">
+            <div className="px-5 py-4 border-b divider">
               <h2 className="text-sm font-semibold text-white">Feature Summary</h2>
             </div>
             <div className="p-4 grid grid-cols-2 gap-2">
@@ -627,7 +627,7 @@ export default function MachineDetailPage() {
                     : 'bg-slate-800/40 border-slate-700/40 opacity-50'
                 }`}>
                   <Icon size={14} className={features[key] ? 'text-emerald-400' : 'text-slate-600'} />
-                  <span className="text-xs text-slate-400 leading-tight">{label}</span>
+                  <span className="text-xs text-sub leading-tight">{label}</span>
                 </div>
               ))}
             </div>

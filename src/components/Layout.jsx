@@ -166,6 +166,35 @@ export default function Layout() {
           ))}
         </nav>
 
+        {/* Theme Toggle */}
+        <div className={`border-t px-3 py-2 flex-shrink-0 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
+          {(!collapsed || mobile) ? (
+            <button
+              onClick={toggleTheme}
+              className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                isDark
+                  ? 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'
+              }`}
+            >
+              {isDark
+                ? <><Sun size={14} className="text-amber-400" /><span>Light Mode</span></>
+                : <><Moon size={14} className="text-slate-500" /><span>Dark Mode</span></>
+              }
+            </button>
+          ) : (
+            <button
+              onClick={toggleTheme}
+              title={isDark ? 'Light Mode' : 'Dark Mode'}
+              className={`w-full flex justify-center p-2 rounded-lg transition-colors ${
+                isDark ? 'text-amber-400 hover:bg-slate-800' : 'text-slate-500 hover:bg-slate-100'
+              }`}
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+          )}
+        </div>
+
         {/* User footer */}
         <div className={`border-t p-3 flex-shrink-0 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
           {(!collapsed || mobile) ? (
