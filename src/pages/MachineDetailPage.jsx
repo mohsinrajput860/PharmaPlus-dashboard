@@ -4,6 +4,7 @@ import { machinesApi } from '../api/client.js';
 import Badge from '../components/Badge.jsx';
 import ToggleSwitch from '../components/ToggleSwitch.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 import {
   ArrowLeft, Monitor, Phone, MapPin, User, Calendar, Clock,
   CheckCircle2, ShieldOff, Gift, RefreshCw, Save, Trash2,
@@ -158,6 +159,15 @@ export default function MachineDetailPage() {
   const { hwid }   = useParams();
   const navigate   = useNavigate();
   const decodedHwid = decodeURIComponent(hwid);
+  const { isDark } = useTheme();
+
+  // theme helpers
+  const bg      = isDark ? 'bg-slate-950' : 'bg-slate-50';
+  const card    = isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200';
+  const cardHdr = isDark ? 'border-slate-800' : 'border-slate-100';
+  const txt     = isDark ? 'text-white' : 'text-slate-800';
+  const sub     = isDark ? 'text-slate-400' : 'text-slate-500';
+  const divider = isDark ? 'border-slate-800' : 'border-slate-100';
 
   const [machine,  setMachine]  = useState(null);
   const [features, setFeatures] = useState({});
@@ -284,7 +294,7 @@ export default function MachineDetailPage() {
   const isExpired = daysLeft !== null && daysLeft < 0;
 
   return (
-    <div className="p-4 sm:p-6 max-w-6xl mx-auto animate-in bg-slate-950 min-h-screen">
+    <div className={`p-4 sm:p-6 max-w-6xl mx-auto animate-in min-h-screen ${bg}`}>
       {/* Toast */}
       {toast && (
         <div className={`fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border animate-in text-sm font-medium ${
@@ -332,7 +342,7 @@ export default function MachineDetailPage() {
         <div className="lg:col-span-2 space-y-6">
 
           {/* ── License Control ─────────────────────────────────────────── */}
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl">
+          <section className={`${card} border rounded-2xl`}>
             <div className="px-5 py-4 border-b border-slate-800 flex items-center gap-2">
               <CheckCircle2 size={16} className="text-brand-400" />
               <h2 className="text-sm font-semibold text-white">License Control</h2>
@@ -423,7 +433,7 @@ export default function MachineDetailPage() {
           </section>
 
           {/* ── Feature Flags ────────────────────────────────────────────── */}
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl">
+          <section className={`${card} border rounded-2xl`}>
             <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Activity size={16} className="text-brand-400" />
@@ -478,7 +488,7 @@ export default function MachineDetailPage() {
           </section>
 
           {/* ── Activity Log ─────────────────────────────────────────────── */}
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl">
+          <section className={`${card} border rounded-2xl`}>
             <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-brand-400" />
@@ -527,7 +537,7 @@ export default function MachineDetailPage() {
         {/* RIGHT COLUMN */}
         <div className="space-y-5">
           {/* Machine Info */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl">
+          <div className={`${card} border rounded-2xl`}>
             <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Monitor size={16} className="text-brand-400" />
@@ -605,7 +615,7 @@ export default function MachineDetailPage() {
           </div>
 
           {/* Features Summary */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl">
+          <div className={`${card} border rounded-2xl`}>
             <div className="px-5 py-4 border-b border-slate-800">
               <h2 className="text-sm font-semibold text-white">Feature Summary</h2>
             </div>
