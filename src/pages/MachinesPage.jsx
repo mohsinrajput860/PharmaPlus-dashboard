@@ -14,11 +14,13 @@ export default function MachinesPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [machines, setMachines] = useState([]);
-  const [total,    setTotal]    = useState(0);
-  const [loading,  setLoading]  = useState(true);
-  const [search,   setSearch]   = useState(searchParams.get('search') || '');
-  const [status,   setStatus]   = useState(searchParams.get('status') || 'all');
+  const [machines,   setMachines]   = useState([]);
+  const [allMachines, setAllMachines] = useState([]); // full list for permanent filter
+  const [total,      setTotal]      = useState(0);
+  const [loading,    setLoading]    = useState(true);
+  const [search,     setSearch]     = useState(searchParams.get('search') || '');
+  const [status,     setStatus]     = useState(searchParams.get('status') || 'all');
+  const [permanent,  setPermanent]  = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -27,9 +29,22 @@ export default function MachinesPage() {
       if (search.trim()) params.search = search.trim();
       if (status && status !== 'all') params.status = status;
       const { ok, data } = await machinesApi.list(params);
-      if (ok) { setMachines(data.machines || []); setTotal(data.total || 0); }
+      if (ok) {
+        const list = data.machines || [];
+        setAllMachines(list);
+        setTotal(data.total || 0);
+      }
     } finally { setLoading(false); }
   }, [search, status]);
+
+  // Apply permanent filter on top of list
+  useEffect(() => {
+    if (permanent) {
+      setMachines(allMachines.filter(m => m.is_permanent === 1));
+    } else {
+      setMachines(allMachines);
+    }
+  }, [allMachines, permanent]);
 
   useEffect(() => { load(); }, [status]);
   useEffect(() => {
@@ -39,10 +54,19 @@ export default function MachinesPage() {
 
   function handleStatusFilter(s) {
     setStatus(s);
+    setPermanent(false); // permanent reset when status changes
     setSearchParams(p => {
       if (s === 'all') p.delete('status'); else p.set('status', s);
       return p;
     });
+  }
+
+  function handlePermanentFilter() {
+    setPermanent(p => !p);
+    if (!permanent && status !== 'all') {
+      setStatus('all');
+      setSearchParams(p => { p.delete('status'); return p; });
+    }
   }
 
   const isOnline = (last_seen) => last_seen && (Date.now() - last_seen) < 5 * 60 * 1000;
@@ -76,20 +100,34 @@ export default function MachinesPage() {
             className="input-cls w-full border rounded-xl pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 transition-colors"
           />
         </div>
-        <div className="card-bg flex items-center gap-0.5 border rounded-xl p-1">
-          {STATUS_FILTERS.map(s => (
-            <button
-              key={s}
-              onClick={() => handleStatusFilter(s)}
-              className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold capitalize transition-colors text-center ${
-                status === s
-                  ? 'bg-brand-600 text-white'
-                  : 'text-sub hover:opacity-80'
-              }`}
-            >
-              {s}
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          {/* Status filters */}
+          <div className="flex-1 card-bg flex items-center gap-0.5 border rounded-xl p-1">
+            {STATUS_FILTERS.map(s => (
+              <button
+                key={s}
+                onClick={() => handleStatusFilter(s)}
+                className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold capitalize transition-colors text-center ${
+                  status === s && !permanent
+                    ? 'bg-brand-600 text-white'
+                    : 'text-sub hover:opacity-80'
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          {/* Permanent filter button */}
+          <button
+            onClick={handlePermanentFilter}
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-all whitespace-nowrap ${
+              permanent
+                ? 'bg-emerald-500 border-emerald-500 text-white'
+                : 'card-bg text-sub hover:opacity-80'
+            }`}
+          >
+            ♾ Permanent
+          </button>
         </div>
       </div>
 
