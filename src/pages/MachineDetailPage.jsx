@@ -317,7 +317,7 @@ export default function MachineDetailPage() {
             <h1 className="text-2xl font-bold text-main break-all">{machine.shop_name}</h1>
             <div className="flex items-center gap-2 flex-shrink-0">
               <Badge status={machine.status} />
-              {machine.is_permanent && (
+              {machine.is_permanent === 1 && (
                 <span className="text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 px-2 py-0.5 rounded-full">Permanent</span>
               )}
             </div>
