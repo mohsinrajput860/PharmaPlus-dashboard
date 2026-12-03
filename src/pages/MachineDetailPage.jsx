@@ -131,7 +131,7 @@ function LogEntry({ log }) {
       </div>
 
       {/* Detail — summary line */}
-      <p className="text-slate-300 break-words leading-relaxed">{summary}</p>
+      <p className="text-slate-600 dark:text-slate-300 break-words leading-relaxed">{summary}</p>
 
       {/* Feature diff badges */}
       {hasChanges && <FeatureDiffBadges detail={log.detail} />}
@@ -147,7 +147,7 @@ function LogEntry({ log }) {
         </button>
       )}
       {expanded && (
-        <p className="mt-1.5 text-sub break-all bg-black/20 rounded px-2 py-1.5 leading-relaxed">
+        <p className="mt-1.5 text-slate-600 dark:text-sub break-all bg-slate-100 dark:bg-black/20 rounded px-2 py-1.5 leading-relaxed">
           {log.detail}
         </p>
       )}
@@ -299,8 +299,8 @@ export default function MachineDetailPage() {
       {toast && (
         <div className={`fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border animate-in text-sm font-medium ${
           toast.type === 'error'
-            ? 'bg-red-900/80 border-red-700 text-red-200'
-            : 'bg-emerald-900/80 border-emerald-700 text-emerald-200'
+            ? 'bg-red-50 dark:bg-red-900/80 border-red-200 dark:border-red-700 text-red-700 dark:text-red-200'
+            : 'bg-emerald-50 dark:bg-emerald-900/80 border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-200'
         }`}>
           {toast.type === 'error' ? <AlertTriangle size={15} /> : <Check size={15} />}
           {toast.msg}
@@ -309,7 +309,7 @@ export default function MachineDetailPage() {
 
       {/* Back + Header */}
       <div className="flex items-start gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <button onClick={() => navigate('/machines')} className="p-2 rounded-lg border border-slate-700 text-sub hover:text-white hover:bg-slate-800 transition-colors mt-0.5">
+        <button onClick={() => navigate('/machines')} className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mt-0.5">
           <ArrowLeft size={18} />
         </button>
         <div className="flex-1 min-w-0">
@@ -330,7 +330,7 @@ export default function MachineDetailPage() {
         </div>
         <button
           onClick={load}
-          className="p-2 rounded-lg border border-slate-700 text-sub hover:text-white hover:bg-slate-800 transition-colors"
+          className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           title="Refresh"
         >
           <RefreshCw size={16} />
@@ -343,9 +343,9 @@ export default function MachineDetailPage() {
 
           {/* ── License Control ─────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b divider flex items-center gap-2">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center gap-2">
               <CheckCircle2 size={16} className="text-brand-400" />
-              <h2 className="text-sm font-semibold text-white">License Control</h2>
+              <h2 className="text-sm font-semibold text-slate-800 dark:text-white">License Control</h2>
             </div>
             <div className="p-5 space-y-5">
               {/* Current status banner */}
@@ -389,7 +389,7 @@ export default function MachineDetailPage() {
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                         selDays === opt.days
                           ? 'bg-brand-600 border-brand-500 text-white'
-                          : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-600'
+                          : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600'
                       }`}
                     >
                       {opt.label}
@@ -399,7 +399,7 @@ export default function MachineDetailPage() {
                 <button
                   onClick={handleAuthorize}
                   disabled={authLoading}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-main text-sm font-medium rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
                 >
                   {authLoading ? (
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -409,7 +409,7 @@ export default function MachineDetailPage() {
               </div>
 
               {/* Quick actions */}
-              <div className="flex flex-wrap gap-3 pt-2 border-t border-slate-800">
+              <div className="flex flex-wrap gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <button
                   onClick={() => setModal({ open: true, type: 'trial' })}
                   className="flex items-center gap-2 px-3 py-2 rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 text-xs sm:text-sm font-medium transition-colors"
@@ -424,7 +424,7 @@ export default function MachineDetailPage() {
                 </button>
                 <button
                   onClick={() => setModal({ open: true, type: 'delete' })}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 text-sub hover:text-red-400 hover:border-red-500/30 text-xs sm:text-sm font-medium transition-colors sm:ml-auto"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-red-500 hover:border-red-500/30 text-xs sm:text-sm font-medium transition-colors sm:ml-auto"
                 >
                   <Trash2 size={14} /> Delete Record
                 </button>
@@ -434,10 +434,10 @@ export default function MachineDetailPage() {
 
           {/* ── Feature Flags ────────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b divider flex items-center justify-between">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Activity size={16} className="text-brand-400" />
-                <h2 className="text-sm font-semibold text-white">Feature Flags</h2>
+                <h2 className="text-sm font-semibold text-slate-800 dark:text-white">Feature Flags</h2>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -446,7 +446,7 @@ export default function MachineDetailPage() {
                 >
                   Enable All
                 </button>
-                <span className="text-slate-700 dark:text-slate-200">|</span>
+                <span className="text-slate-300 dark:text-slate-600">|</span>
                 <button
                   onClick={() => setFeatures(Object.fromEntries(Object.keys(features).map(k => [k, 0])))}
                   className="text-xs text-red-400 hover:text-red-300 transition-colors"
@@ -479,7 +479,7 @@ export default function MachineDetailPage() {
               <button
                 onClick={saveFeatures}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-main text-sm font-medium rounded-lg transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
               >
                 {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={15} />}
                 Save Feature Flags
@@ -489,12 +489,12 @@ export default function MachineDetailPage() {
 
           {/* ── Activity Log ─────────────────────────────────────────────── */}
           <section className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b divider flex items-center justify-between gap-2">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-brand-400" />
-                <h2 className="text-sm font-semibold text-white">Activity Log</h2>
+                <h2 className="text-sm font-semibold text-slate-800 dark:text-white">Activity Log</h2>
                 {logs.length > 0 && (
-                  <span className="text-[10px] font-bold bg-slate-800 border border-slate-700 text-sub px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded-full">
                     {logs.length}
                   </span>
                 )}
@@ -511,7 +511,7 @@ export default function MachineDetailPage() {
                 </div>
                 <button
                   onClick={load}
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-slate-800 transition-colors"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   title="Refresh logs"
                 >
                   <RefreshCw size={13} />
@@ -521,9 +521,9 @@ export default function MachineDetailPage() {
             <div className="p-5">
               {logs.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <Clock size={24} className="text-slate-700 mb-2" />
+                  <Clock size={24} className="text-slate-400 mb-2" />
                   <p className="text-slate-500 text-sm">No activity recorded yet.</p>
-                  <p className="text-slate-600 text-xs mt-1">Actions from both Dashboard and Developer Panel will appear here.</p>
+                  <p className="text-xs text-slate-400 mt-1">Actions from both Dashboard and Developer Panel will appear here.</p>
                 </div>
               ) : (
                 <div className="space-y-2.5">
@@ -538,14 +538,14 @@ export default function MachineDetailPage() {
         <div className="space-y-5">
           {/* Machine Info */}
           <div className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b divider flex items-center justify-between">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Monitor size={16} className="text-brand-400" />
-                <h2 className="text-sm font-semibold text-white">Machine Info</h2>
+                <h2 className="text-sm font-semibold text-slate-800 dark:text-white">Machine Info</h2>
               </div>
               <button
                 onClick={() => setEditMode(p => !p)}
-                className="p-1.5 rounded-lg text-sub hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 {editMode ? <X size={15} /> : <Edit3 size={15} />}
               </button>
@@ -560,31 +560,31 @@ export default function MachineDetailPage() {
                     { key: 'city', label: 'City', icon: MapPin },
                   ].map(({ key, label, icon: Icon }) => (
                     <div key={key}>
-                      <label className="text-xs text-slate-500 mb-1 block">{label}</label>
+                      <label className="text-xs text-slate-500 dark:text-slate-400 mb-1 block">{label}</label>
                       <div className="relative">
                         <Icon size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                         <input
                           value={editInfo[key] || ''}
                           onChange={e => setEditInfo(p => ({ ...p, [key]: e.target.value }))}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 pl-7 pr-3 text-sm text-main placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50"
+                          className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-2 pl-7 pr-3 text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50"
                         />
                       </div>
                     </div>
                   ))}
                   <div>
-                    <label className="text-xs text-slate-500 mb-1 block">Notes</label>
+                    <label className="text-xs text-slate-500 dark:text-slate-400 mb-1 block">Notes</label>
                     <textarea
                       value={editInfo.notes || ''}
                       onChange={e => setEditInfo(p => ({ ...p, notes: e.target.value }))}
                       rows={3}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg py-2 px-3 text-sm text-main placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 resize-none"
+                      className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-2 px-3 text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 resize-none"
                       placeholder="Internal notes..."
                     />
                   </div>
                   <button
                     onClick={saveInfo}
                     disabled={saving}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-brand-600 hover:bg-brand-700 text-main text-sm font-medium rounded-lg transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors"
                   >
                     {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save size={14} />}
                     Save Info
@@ -604,9 +604,9 @@ export default function MachineDetailPage() {
                     }
                   />
                   {machine.notes && (
-                    <div className="pt-2 border-t border-slate-800">
+                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                       <p className="text-xs text-slate-500 mb-1">Notes</p>
-                      <p className="text-sm text-slate-300">{machine.notes}</p>
+                      <p className="text-sm text-slate-700 dark:text-slate-300">{machine.notes}</p>
                     </div>
                   )}
                 </>
@@ -616,15 +616,15 @@ export default function MachineDetailPage() {
 
           {/* Features Summary */}
           <div className={`${card} border rounded-2xl`}>
-            <div className="px-5 py-4 border-b divider">
-              <h2 className="text-sm font-semibold text-white">Feature Summary</h2>
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50">
+              <h2 className="text-sm font-semibold text-slate-800 dark:text-white">Feature Summary</h2>
             </div>
             <div className="p-4 grid grid-cols-2 gap-2">
               {FEATURE_LIST.map(({ key, icon: Icon, label }) => (
                 <div key={key} className={`flex flex-col items-center gap-1 p-2 rounded-lg border text-center ${
                   features[key]
                     ? 'bg-emerald-500/8 border-emerald-500/20'
-                    : 'bg-slate-800/40 border-slate-700/40 opacity-50'
+                    : 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/40 opacity-50'
                 }`}>
                   <Icon size={14} className={features[key] ? 'text-emerald-400' : 'text-slate-600'} />
                   <span className="text-xs text-sub leading-tight">{label}</span>
@@ -676,7 +676,7 @@ function InfoRow({ icon: Icon, label, value }) {
       <Icon size={14} className="text-slate-500 flex-shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
         <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-        <p className="text-sm text-slate-200 mt-0.5">{value}</p>
+        <p className="text-sm text-slate-700 dark:text-slate-200 mt-0.5">{value}</p>
       </div>
     </div>
   );
