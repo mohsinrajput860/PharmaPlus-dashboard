@@ -342,7 +342,7 @@ export default function MachineDetailPage() {
         <div className="lg:col-span-2 space-y-6">
 
           {/* ── License Control ─────────────────────────────────────────── */}
-          <section className={`${card} border rounded-2xl`}>
+          <section className={`${card} border rounded-2xl shadow-sm`}>
             <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center gap-2">
               <CheckCircle2 size={16} className="text-brand-400" />
               <h2 className="text-sm font-semibold text-slate-800 dark:text-white">License Control</h2>
@@ -350,19 +350,24 @@ export default function MachineDetailPage() {
             <div className="p-5 space-y-5">
               {/* Current status banner */}
               <div className={`flex items-center gap-3 p-4 rounded-xl border ${
-                machine.status === 'active'  ? 'bg-emerald-500/8 border-emerald-500/25' :
-                machine.status === 'trial'   ? 'bg-blue-500/8 border-blue-500/25' :
-                machine.status === 'revoked' ? 'bg-red-500/8 border-red-500/25' :
-                'bg-slate-500/8 border-slate-500/25'
+                machine.status === 'active'  ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/25' :
+                machine.status === 'trial'   ? 'bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/25' :
+                machine.status === 'revoked' ? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25' :
+                'bg-slate-50 dark:bg-slate-500/10 border-slate-200 dark:border-slate-500/25'
               }`}>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-white">
+                  <p className={`text-sm font-semibold ${
+                    machine.status === 'active'  ? 'text-emerald-700 dark:text-emerald-300' :
+                    machine.status === 'trial'   ? 'text-blue-700 dark:text-blue-300' :
+                    machine.status === 'revoked' ? 'text-red-700 dark:text-red-300' :
+                    'text-slate-700 dark:text-slate-300'
+                  }`}>
                     {machine.status === 'active'   && 'License is Active'}
                     {machine.status === 'trial'    && '7-Day Trial Active'}
                     {machine.status === 'revoked'  && 'License Revoked'}
                     {machine.status === 'inactive' && 'No Active License'}
                   </p>
-                  <p className="text-xs text-sub mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {machine.is_permanent ? 'Permanent — never expires' :
                      machine.license_expiry ? (
                        isExpired
@@ -433,7 +438,7 @@ export default function MachineDetailPage() {
           </section>
 
           {/* ── Feature Flags ────────────────────────────────────────────── */}
-          <section className={`${card} border rounded-2xl`}>
+          <section className={`${card} border rounded-2xl shadow-sm`}>
             <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Activity size={16} className="text-brand-400" />
@@ -488,7 +493,7 @@ export default function MachineDetailPage() {
           </section>
 
           {/* ── Activity Log ─────────────────────────────────────────────── */}
-          <section className={`${card} border rounded-2xl`}>
+          <section className={`${card} border rounded-2xl shadow-sm`}>
             <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-brand-400" />
@@ -537,7 +542,7 @@ export default function MachineDetailPage() {
         {/* RIGHT COLUMN */}
         <div className="space-y-5">
           {/* Machine Info */}
-          <div className={`${card} border rounded-2xl`}>
+          <div className={`${card} border rounded-2xl shadow-sm`}>
             <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Monitor size={16} className="text-brand-400" />
@@ -615,7 +620,7 @@ export default function MachineDetailPage() {
           </div>
 
           {/* Features Summary */}
-          <div className={`${card} border rounded-2xl`}>
+          <div className={`${card} border rounded-2xl shadow-sm`}>
             <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-700/50">
               <h2 className="text-sm font-semibold text-slate-800 dark:text-white">Feature Summary</h2>
             </div>
@@ -623,7 +628,7 @@ export default function MachineDetailPage() {
               {FEATURE_LIST.map(({ key, icon: Icon, label }) => (
                 <div key={key} className={`flex flex-col items-center gap-1 p-2 rounded-lg border text-center ${
                   features[key]
-                    ? 'bg-emerald-500/8 border-emerald-500/20'
+                    ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20'
                     : 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/40 opacity-50'
                 }`}>
                   <Icon size={14} className={features[key] ? 'text-emerald-400' : 'text-slate-600'} />
