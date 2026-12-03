@@ -90,12 +90,12 @@ export default function ActiveLicensesPage() {
               <table className="w-full">
                 <thead className="border-b border-slate-100 dark:border-slate-700/50 dark:border-slate-700/50">
                   <tr>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5">Pharmacy</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Owner</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">Phone</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">City</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5">License</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Last Seen</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5">Pharmacy</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Owner</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">Phone</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">City</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5">License</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Last Seen</th>
                     <th className="px-5 py-3.5"></th>
                   </tr>
                 </thead>

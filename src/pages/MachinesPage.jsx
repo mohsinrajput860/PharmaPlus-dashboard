@@ -111,12 +111,12 @@ export default function MachinesPage() {
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b divider">
-                    <th className="text-left text-xs font-medium uppercase tracking-wider px-5 py-3.5 text-sub">Store</th>
-                    <th className="text-left text-xs font-medium uppercase tracking-wider px-5 py-3.5 text-sub hidden md:table-cell">HWID</th>
-                    <th className="text-left text-xs font-medium uppercase tracking-wider px-5 py-3.5 text-sub">Status</th>
-                    <th className="text-left text-xs font-medium uppercase tracking-wider px-5 py-3.5 text-sub hidden lg:table-cell">Expiry</th>
-                    <th className="text-left text-xs font-medium uppercase tracking-wider px-5 py-3.5 text-sub hidden lg:table-cell">Last Seen</th>
+                  <tr className="border-b divider bg-slate-50 dark:bg-slate-800/60">
+                    <th className="text-left text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-slate-500 dark:text-slate-300">Store</th>
+                    <th className="text-left text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-slate-500 dark:text-slate-300 hidden md:table-cell">HWID</th>
+                    <th className="text-left text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-slate-500 dark:text-slate-300">Status</th>
+                    <th className="text-left text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-slate-500 dark:text-slate-300 hidden lg:table-cell">Expiry</th>
+                    <th className="text-left text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-slate-500 dark:text-slate-300 hidden lg:table-cell">Last Seen</th>
                     <th className="px-5 py-3.5"></th>
                   </tr>
                 </thead>

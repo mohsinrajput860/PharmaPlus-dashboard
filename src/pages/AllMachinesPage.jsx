@@ -74,13 +74,13 @@ export default function AllMachinesPage() {
           <div className="hidden sm:block bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="border-b border-slate-100 dark:border-slate-700/50 bg-slate-50/50">
+                <thead className="border-b border-slate-100 dark:border-slate-700/50 bg-slate-50 dark:bg-slate-800/60">
                   <tr>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5">Pharmacy</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Contact</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5">Status</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">License</th>
-                    <th className="text-left text-xs font-bold text-slate-400 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">Last Seen</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5">Pharmacy</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden md:table-cell">Contact</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5">Status</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">License</th>
+                    <th className="text-left text-xs font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-5 py-3.5 hidden lg:table-cell">Last Seen</th>
                     <th className="px-5 py-3.5"></th>
                   </tr>
                 </thead>
