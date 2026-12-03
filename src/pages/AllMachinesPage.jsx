@@ -38,19 +38,18 @@ export default function AllMachinesPage() {
     <div className="p-4 sm:p-6 max-w-6xl mx-auto">
       <PageHeader icon={Users} title="All Machines" subtitle={`${total} total registered machines`} color="sky" onRefresh={load} loading={loading} />
 
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-5">
-        <div className="relative flex-1">
+      {/* Filters — search upar, filter neeche */}
+      <div className="flex flex-col gap-3 mb-5">
+        <div className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, HWID, owner, city..."
-            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
         </div>
-        {/* Status filter — single line, compact */}
         <div className="flex items-center gap-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
           {STATUS_OPTS.map(s => (
             <button key={s} onClick={() => setStatus(s)}
               className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold capitalize transition-colors text-center ${
-                status === s ? 'bg-sky-500 text-white' : 'text-slate-500 hover:bg-slate-50'
+                status === s ? 'bg-sky-500 text-white' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
               }`}>
               {s}
             </button>
