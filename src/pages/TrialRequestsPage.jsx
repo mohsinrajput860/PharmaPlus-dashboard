@@ -72,17 +72,17 @@ export default function TrialRequestsPage() {
           <div className="w-8 h-8 border-2 border-sky-200 border-t-sky-500 rounded-full animate-spin" />
         </div>
       ) : requests.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl py-16 text-center">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl py-16 text-center">
           <div className="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
             <Bell size={24} className="text-emerald-400" />
           </div>
-          <p className="font-semibold text-slate-700">No Pending Requests</p>
+          <p className="font-semibold text-slate-700 dark:text-slate-200">No Pending Requests</p>
           <p className="text-sm text-slate-400 mt-1">New trial requests will appear here.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {requests.map(req => (
-            <div key={req.id} className="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md hover:border-slate-300 transition-all">
+            <div key={req.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 hover:shadow-md hover:border-slate-300 transition-all">
               {/* Header */}
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export default function TrialRequestsPage() {
                     <Store size={20} className="text-emerald-500" />
                   </div>
                   <div>
-                    <p className="font-bold text-slate-800">{req.shop_name || 'Unknown Store'}</p>
+                    <p className="font-bold text-slate-800 dark:text-white">{req.shop_name || 'Unknown Store'}</p>
                     <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
                       <Clock size={11} />
                       {formatDistanceToNow(new Date(req.created_at), { addSuffix: true })}
@@ -111,7 +111,7 @@ export default function TrialRequestsPage() {
               </div>
 
               {/* HWID */}
-              <div className="bg-slate-50 border border-slate-100 rounded-xl px-4 py-2.5 mb-4">
+              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-100 rounded-xl px-4 py-2.5 mb-4">
                 <p className="text-xs font-medium text-slate-400 mb-1 flex items-center gap-1">
                   <Hash size={11} /> Machine ID
                 </p>

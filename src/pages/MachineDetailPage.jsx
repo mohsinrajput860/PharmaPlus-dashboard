@@ -446,7 +446,7 @@ export default function MachineDetailPage() {
                 >
                   Enable All
                 </button>
-                <span className="text-slate-700">|</span>
+                <span className="text-slate-700 dark:text-slate-200">|</span>
                 <button
                   onClick={() => setFeatures(Object.fromEntries(Object.keys(features).map(k => [k, 0])))}
                   className="text-xs text-red-400 hover:text-red-300 transition-colors"
@@ -501,7 +501,7 @@ export default function MachineDetailPage() {
               </div>
               <div className="flex items-center gap-3">
                 {/* Legend */}
-                <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-500">
+                <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-500 dark:text-slate-400">
                   <span className="flex items-center gap-1">
                     <LayoutDashboard size={9} className="text-brand-400" /> Dashboard
                   </span>
@@ -562,7 +562,7 @@ export default function MachineDetailPage() {
                     <div key={key}>
                       <label className="text-xs text-slate-500 mb-1 block">{label}</label>
                       <div className="relative">
-                        <Icon size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                        <Icon size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                         <input
                           value={editInfo[key] || ''}
                           onChange={e => setEditInfo(p => ({ ...p, [key]: e.target.value }))}
@@ -675,7 +675,7 @@ function InfoRow({ icon: Icon, label, value }) {
     <div className="flex items-start gap-2.5">
       <Icon size={14} className="text-slate-500 flex-shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
-        <p className="text-xs text-slate-500">{label}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
         <p className="text-sm text-slate-200 mt-0.5">{value}</p>
       </div>
     </div>

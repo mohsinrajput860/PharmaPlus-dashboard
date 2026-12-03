@@ -75,9 +75,9 @@ export default function ExpiringSoonPage() {
         <div className="relative flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..."
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
+            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
         </div>
-        <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 overflow-x-auto">
+        <div className="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-1 overflow-x-auto">
           <span className="text-xs text-slate-400 px-2 flex-shrink-0">Within:</span>
           {[3, 7, 14, 30].map(d => (
             <button key={d} onClick={() => setRange(d)}
@@ -95,11 +95,11 @@ export default function ExpiringSoonPage() {
           <div className="w-8 h-8 border-2 border-sky-200 border-t-sky-500 rounded-full animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl py-16 text-center">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl py-16 text-center">
           <div className="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
             <CheckCircle2 size={24} className="text-emerald-400" />
           </div>
-          <p className="font-semibold text-slate-700">All Clear!</p>
+          <p className="font-semibold text-slate-700 dark:text-slate-200">All Clear!</p>
           <p className="text-sm text-slate-400 mt-1">No licenses expiring within {range} days.</p>
         </div>
       ) : (

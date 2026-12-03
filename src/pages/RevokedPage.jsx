@@ -60,7 +60,7 @@ export default function RevokedPage() {
       <div className="relative mb-5">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..."
-          className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
+          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
       </div>
 
       {loading ? (
@@ -68,17 +68,17 @@ export default function RevokedPage() {
           <div className="w-8 h-8 border-2 border-sky-200 border-t-sky-500 rounded-full animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl py-16 text-center">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl py-16 text-center">
           <div className="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-3">
             <CheckCircle2 size={24} className="text-emerald-400" />
           </div>
-          <p className="font-semibold text-slate-700">No Revoked Licenses</p>
+          <p className="font-semibold text-slate-700 dark:text-slate-200">No Revoked Licenses</p>
           <p className="text-sm text-slate-400 mt-1">Revoked machines will appear here.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {filtered.map(m => (
-            <div key={m.hwid} className="bg-white border border-red-100 rounded-2xl p-4 sm:p-5 hover:shadow-md transition-all">
+            <div key={m.hwid} className="bg-white dark:bg-slate-900 border border-red-100 rounded-2xl p-4 sm:p-5 hover:shadow-md transition-all">
               <div className="flex items-start gap-3 sm:gap-4">
                 <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center flex-shrink-0">
                   <ShieldOff size={18} className="text-red-500" />
@@ -95,7 +95,7 @@ export default function RevokedPage() {
                     {m.city  && <span className="flex items-center gap-1"><MapPin size={11} />{m.city}</span>}
                     {m.last_seen && <span>{formatDistanceToNow(new Date(m.last_seen), { addSuffix: true })}</span>}
                   </div>
-                  <div className="bg-slate-50 rounded-lg px-3 py-1.5 mb-3">
+                  <div className="bg-slate-50 dark:bg-slate-950 rounded-lg px-3 py-1.5 mb-3">
                     <code className="text-xs text-slate-500 font-mono break-all">{m.hwid}</code>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
